@@ -20,10 +20,17 @@ main { max-width: 1800px; margin: 0 auto; padding: 15px clamp(14px, 1.65vw, 28px
 .lookup { display: flex; justify-content: center; align-items: center; gap: 16px; margin-bottom: 15px; font-size: 1.25rem; }
 .lookup label { font-weight: 750; margin-right: 16px; }
 .lookup input { width: 273px; min-width: 0; padding: 8px 12px; border: 1px solid #b4c3c7; border-radius: 7px; background: #fcfcfd; }
-.lookup button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; padding: 0 28px; border: 0; border-radius: 8px; background: #00844b; color: white; font-weight: 750; cursor: pointer; }
-.lookup button:hover { background: #006b40; }
+.lookup button, .registration button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; padding: 0 28px; border: 0; border-radius: 8px; background: #00844b; color: white; font-weight: 750; cursor: pointer; }
+.lookup button:hover, .registration button:hover { background: #006b40; }
 .lookup button svg { width: 24px; height: 24px; }
 .lookup-message { text-align: center; color: #45534e; }
+.registration { max-width: 760px; margin: 0 auto 15px; }
+.registration fieldset, .enrollment-form fieldset { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px 16px; padding: 0; margin: 0; min-width: 0; border: 0; }
+.registration label, .enrollment-form label { display: grid; gap: 5px; font-weight: 650; }
+.registration input:not([type="checkbox"]), .registration select, .enrollment-form input, .enrollment-form select { width: 100%; padding: 8px; border: 1px solid #b4c3c7; border-radius: 7px; background: #fcfcfd; font: inherit; }
+.registration .registration-checkbox { display: flex; align-items: center; grid-column: 1 / -1; }
+.registration button { justify-self: start; }
+.registration [role="status"]:not(:empty) { margin-top: 10px; }
 
 .results { display: grid; gap: 19px; }
 .panel { border: 1px solid #cddbd7; border-radius: 10px; overflow: hidden; background: #ffffffa6; }
@@ -45,6 +52,15 @@ main { max-width: 1800px; margin: 0 auto; padding: 15px clamp(14px, 1.65vw, 28px
 .student dt { min-width: 6ch; padding: 7px 14px; border-radius: 4px; background: #e0e5e6; text-align: center; font-weight: 750; white-space: nowrap; }
 .student dd { font-weight: 550; }
 .courses h2 { background: linear-gradient(100deg, #d9ebe4, #c7e1dc); }
+.courses-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-right: 15px; background: linear-gradient(100deg, #d9ebe4, #c7e1dc); }
+.courses-heading h2 { background: transparent; }
+.courses-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.courses-actions button { white-space: nowrap; }
+.courses-actions button:disabled { opacity: .55; cursor: default; }
+.courses button { padding: 6px 14px; border: 0; border-radius: 7px; background: #00844b; color: white; font: inherit; font-weight: 750; cursor: pointer; }
+.courses button:hover { background: #006b40; }
+.enrollment-form button { justify-self: start; }
+.enrollment-message:not(:empty) { padding: 0 15px; }
 .panel-body { padding: 10px 15px 13px; }
 .table-scroll { overflow-x: auto; border: 1px solid #c5d0d0; border-radius: 7px; }
 table { width: 100%; border-collapse: collapse; text-align: center; line-height: 1.2; background: #f8fafb; }
@@ -53,7 +69,7 @@ tr > :last-child { border-right: 0; }
 tbody tr:last-child td { border-bottom: 0; }
 th { padding: 7px 8px; background: #deece7; font-weight: 750; }
 td { padding: 4px 8px; }
-.courses table { min-width: 760px; }
+.courses:not(.recognized-courses) table { min-width: 760px; }
 .courses td:nth-child(5) { width: 26.4%; padding-left: 16px; text-align: left; }
 
 .requirement-grid { display: grid; grid-template-columns: minmax(0, .984fr) minmax(0, 1fr); align-items: start; gap: 15px; margin-top: 8px; }

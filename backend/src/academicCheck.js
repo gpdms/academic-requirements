@@ -156,8 +156,9 @@ function buildMetrics(student, enrollments, recognized, basicSubjectCourses) {
   const literacy = [...byIds(['ED111', 'ED116', 'ED118', 'ED119']), ...recognizedByCategory('TEACHING_LITERACY')]
   const practicum = [...byIds(['ED113', 'ED114']), ...recognizedByCategory('PRACTICUM')]
   const teaching = byRole('TEACHING')
+  const degreeCourses = completed.filter((row) => row.degree_credit_role !== 'SUPPLEMENT')
   const degreeTeachingCategories = ['TEACHING_THEORY', 'TEACHING_LITERACY', 'TEACHING_OTHER']
-  const degreeTeachingCourses = completed.filter((row) =>
+  const degreeTeachingCourses = degreeCourses.filter((row) =>
     degreeTeachingCategories.includes(row.course_category),
   )
   const thesisSeminarCourses = completed.filter((row) =>
@@ -165,7 +166,6 @@ function buildMetrics(student, enrollments, recognized, basicSubjectCourses) {
   )
   const supplementCredits = sumCredits(byRole('SUPPLEMENT'))
   const assigned = student.assigned_supplement_credits
-  const degreeCourses = completed.filter((row) => row.degree_credit_role !== 'SUPPLEMENT')
   const degreeCourseCount = degreeCourses.filter((row) => Number(row.credits) > 0).length
   const degreeCredits = sumCredits(degreeCourses)
 
@@ -196,13 +196,14 @@ function buildMetrics(student, enrollments, recognized, basicSubjectCourses) {
   const areaOneCount = Math.min(areaCount('B01'), 2)
   const requiredMajor = byCategory('MAJOR_REQUIRED')
   const major = [...byCategory('MAJOR'), ...requiredMajor]
+  const degreeMajor = major.filter((row) => row.degree_credit_role !== 'SUPPLEMENT')
   const recognizedMajor = recognizedByCategory('MAJOR', 'MAJOR_REQUIRED')
 
   return {
     MIN_TEACHING_CREDITS: sumCredits(degreeTeachingCourses),
-    MIN_MAJOR_COURSES: major.length,
-    MIN_MAJOR_CREDITS: sumCredits(major),
-    MIN_REQUIRED_MAJOR_COURSES: requiredMajor.length,
+    MIN_MAJOR_COURSES: degreeMajor.length,
+    MIN_MAJOR_CREDITS: sumCredits(degreeMajor),
+    MIN_REQUIRED_MAJOR_COURSES: degreeMajor.filter((row) => row.course_category === 'MAJOR_REQUIRED').length,
     THESIS_SEMINAR_COURSES: thesisSeminarCourses.length,
     THESIS_SEMINAR_CREDITS: sumCredits(thesisSeminarCourses),
     ALL_ASSIGNED_SUPPLEMENT_COMPLETED: assigned == null || supplementCredits == null
