@@ -373,10 +373,10 @@ function EnrollmentList({ studentId, rows, onRefresh }) {
               <option value="WINTER">겨울학기</option>
             </select>
           </label>
-          <label>보충부과 여부
+          <label>보충학점 여부
             <select name="degree_credit_role" defaultValue="">
               <option value="">해당없음</option>
-              <option value="SUPPLEMENT">보충부과</option>
+              <option value="SUPPLEMENT">보충학점</option>
             </select>
           </label>
           <button type="submit" disabled={!courses?.length}>{saving ? '등록 중…' : '등록'}</button>
@@ -384,7 +384,7 @@ function EnrollmentList({ studentId, rows, onRefresh }) {
       </form>
       <div className="enrollment-message" role="status">{message}</div>
       <div className="panel-body">
-        <DataTable titleId="courses-title" headers={['No', '학년도', '학기', '교과목코드', '교과목명', '이수구분', '학점', '보충부과']}
+        <DataTable titleId="courses-title" headers={['No', '학년도', '학기', '교과목코드', '교과목명', '이수구분', '학점', '보충학점']}
           rows={rows}
           renderNumber={renderNumber} />
       </div>

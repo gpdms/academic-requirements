@@ -59,5 +59,4 @@ Desktop.ini
 *~
 
 #데이터
-sql_insert_data.sql
-sql_schema.sql
+*.sql
